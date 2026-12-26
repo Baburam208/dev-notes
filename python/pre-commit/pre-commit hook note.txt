@@ -1,0 +1,28 @@
+See hooks inside directory `.git`
+.git/hooks
+
+Firstly,
+$pip install pre-commit
+
+At root of project directory, make a file
+`.pre-commit-config.yaml`
+
+inside file `.pre-commit-config.yaml` see file in codebase itself.
+
+Use $pre-commit install to install hooks in our .git/hooks folder
+output: pre-commit installed at .git\hooks\pre-commit
+
+Now, add files
+$git add <filename ...>
+
+and commit,
+$git commit -m "initial commit"
+
+Since we are using black for code formatting. After commit the file (`main.py`) has changed, so, we have to add the file again (or we can git restore if we don't like the change by black).
+
+So, do again git add
+$git add <filename ...>
+
+and commit again,
+$git commit -m "initial commit"
+
