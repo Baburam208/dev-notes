@@ -1,0 +1,40 @@
+.ruff dev-note
+==============
+
+
+# Formatting: stylistic changes for consistency
+# Linting: looks for code smells, potential bugs, ...
+
+ruff 0.17.8 (9c57bfb51 2026-12-17)
+
+$ruff check # checks all the files within directory recursively.
+
+$ruff check <file_name.py>  # for a specific file.
+
+$ruff rule <rule_id>
+Eg. ruff rule F821
+
+$ruff rule --all # shows all the errors that ruff could possibly reports.
+
+alternative,
+$ruff rule --all | less (for Linux/macOS)
+$ruff rule --all | more (for windows)
+press 'q' to quit.
+
+$ruff check --fix --diff .  # shows changes without actually mofidying the file(s).
+# Just like git diff.
+
+# ruff uses black compatible code formatter, to use this,
+$ruff format .
+
+# First use $ruff check, $ruff  check --fix <file_name> or ruff check --fix . (all files)
+# and then use $ruff format <file_name> or $ruff format .  (all files)
+
+# (local and global ruff config)
+# local conf overrides global config.
+# put *.toml file at working directory for local configuration.
+# put *.toml file at directory: ~\AppData\Roaming\ruff\ruff.toml
+
+## Additional 
+# type check (like mypy)
+
