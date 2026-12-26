@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "event_id": "vehicle_first_drive",
+  "source": {"book": "Classical Muhurta", "section": "Vehicles - Driving"},
+  "grade_scale": ["avoid", "middling", "favorable", "most_favorable"],
+  "rules": [
+    {
+      "id": "veh.nakshatra",
+      "factor": "nakshatra",
+      "scope": "moment",
+      "grades": {
+        "favorable": ["ASVINI","ROHINI","MRIGASIRA","PUNARVASU","MAGHA",
+                      "UTTARAPHALGUNI","HASTA","CHITRA","SVATI","ANURADHA",
+                      "UTTARASHADHA","SRAVANA","UTTARABHADRAPADA","REVATI"],
+        "middling": ["PUSHYA","VISAKHA","DHANISHTHA"]
+      },
+      "default_grade": "avoid",
+      "source_text": "Asvini, Rohini ... are favorable. Pushya, Visakha and Dhanishtha are middling."
+    },
+    {
+      "id": "veh.tithi",
+      "factor": "tithi",
+      "scope": "moment",
+      "grades": {
+        "favorable": [2,3,5,7,10,12],
+        "middling": [13],
+        "avoid": [1,4,6,9,11,14,15]
+      },
+      "default_grade": null,
+      "needs_review": "Tithi 8 not mentioned in source"
+    },
+    {
+      "id": "veh.vara",
+      "factor": "vara",
+      "scope": "moment",
+      "grades": {
+        "avoid": ["SUN","MARS"],
+        "middling": ["SATURN"],
+        "favorable": ["MON","TUE_EXCLUDED","WED","THU","FRI"]
+      },
+      "default_grade": "favorable"
+    },
+    {
+      "id": "veh.lagna",
+      "factor": "lagna_rasi",
+      "scope": "moment_chart",
+      "grades": {
+        "favorable": ["TAURUS","GEMINI","CANCER","VIRGO","LIBRA"],
+        "middling": ["CAPRICORN"]
+      },
+      "default_grade": "neutral_unspecified"
+    }
+  ]
+}

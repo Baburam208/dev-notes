@@ -1,0 +1,11 @@
+[project]
+name = "ruff-TIL"
+version = "0.1.0"
+description = "This is my TIL ruff stuffs notes."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.ruff]
+lint.extend-select = ["PTH"] # Flake8-use-pathlib – encourages pathlib over os.path
+#lint.ignore = ["T201"]
